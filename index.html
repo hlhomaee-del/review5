@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMS-1500 Interactive Review | CMA & CBCS Practice</title>
+  <style>
+    :root {
+      --navy-950: #07111f;
+      --navy-900: #0b1730;
+      --navy-800: #10264a;
+      --blue-700: #1e5fa8;
+      --blue-500: #3fa7ff;
+      --cyan-300: #8de7ff;
+      --aqua-200: #b9fbff;
+      --violet-300: #c8b6ff;
+      --rose-200: #ffc2d1;
+
+      --gold-1: #5b3d00;
+      --gold-2: #7a5405;
+      --gold-3: #9b6d0c;
+      --gold-4: #c08a16;
+      --gold-5: #dfb64a;
+      --gold-6: #ffe7a0;
+      --gold-7: #fff4c9;
+
+      --mint-200: #caffdf;
+      --white: #ffffff;
+      --ink: #09111f;
+      --soft-white: rgba(255, 255, 255, 0.86);
+      --glass: rgba(255, 255, 255, 0.13);
+      --glass-strong: rgba(255, 255, 255, 0.20);
+      --border: rgba(255, 255, 255, 0.28);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+      --gold-shadow: 0 0 10px rgba(223, 182, 74, 0.25), 0 0 28px rgba(192, 138, 22, 0.20);
+      --radius-xl: 28px;
+      --radius-md: 18px;
+      --speed: 260ms ease;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(141, 231, 255, 0.30), transparent 28%),
+        radial-gradient(circle at 82% 10%, rgba(223, 182, 74, 0.20), transparent 28%),
+        radial-gradient(circle at 85% 78%, rgba(63, 167, 255, 0.20), transparent 32%),
+        linear-gradient(135deg, var(--navy-950), var(--navy-900) 42%, #081a34 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 60px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(223,182,74,0.24);
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.055)),
+        linear-gradient(135deg, rgba(63,167,255,0.16), rgba(192,138,22,0.10));
+      box-shadow: var(--shadow), var(--gold-shadow);
+      backdrop-filter: blur(24px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 231, 160, 0.32), transparent 66%);
+      animation: pulseGlow 5.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(223,182,74,0.38);
+      background: rgba(91, 61, 0, 0.18);
+      color: var(--gold-6);
+      font-size: 0.82rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(255,231,160,0.22);
+      box-shadow: var(--gold-shadow);
+    }
+
+    h1 {
+      margin: 18px 0 10px;
+      max-width: 820px;
+      font-size: clamp(2.15rem, 5vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+      background: linear-gradient(180deg, #fff8d0 0%, #f0cb62 35%, #b57d11 68%, #fff0bc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 14px rgba(223,182,74,0.14);
+    }
+
+    .hero p {
+      max-width: 830px;
+      margin: 0;
+      color: rgba(255,255,255,0.84);
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions, .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform var(--speed), box-shadow var(--speed), background var(--speed), color var(--speed);
+    }
+
+    button:hover { transform: translateY(-2px); }
+    button:active { transform: translateY(0); }
+
+    .primary {
+      color: #241700;
+      background: linear-gradient(135deg, #fff0bc, #efc65a 38%, #bf8815 72%, #fff6cf);
+      box-shadow: 0 14px 30px rgba(192,138,22,0.30), inset 0 1px 0 rgba(255,255,255,0.65);
+    }
+
+    .secondary {
+      color: var(--gold-6);
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(223,182,74,0.10));
+      border: 1px solid rgba(223,182,74,0.24);
+      box-shadow: var(--gold-shadow);
+    }
+
+    .danger-soft {
+      color: #ffe8af;
+      background: linear-gradient(135deg, rgba(255,194,209,0.10), rgba(192,138,22,0.10));
+      border: 1px solid rgba(223,182,74,0.22);
+    }
+
+    .progress-card {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(7, 17, 31, 0.44);
+      border: 1px solid rgba(223,182,74,0.20);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      color: rgba(255,255,255,0.78);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    #progressLabel {
+      color: var(--gold-6);
+      text-shadow: 0 0 8px rgba(255,231,160,0.20);
+      font-weight: 950;
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #fff1bf, #f0c85a, #c08c14, #ffe9a8);
+      transition: width 500ms ease;
+      box-shadow: 0 0 14px rgba(240, 200, 90, 0.34);
+    }
+
+    section {
+      margin-top: 26px;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(255,255,255,0.13), rgba(255,255,255,0.055));
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 26px 26px 10px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.35rem);
+      letter-spacing: -0.035em;
+      color: var(--gold-6);
+      text-shadow: 0 0 10px rgba(240,200,90,0.18);
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.55;
+      max-width: 780px;
+    }
+
+    .pill {
+      white-space: nowrap;
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: var(--gold-6);
+      background: linear-gradient(135deg, rgba(255,239,190,0.10), rgba(192,138,22,0.15));
+      border: 1px solid rgba(223,182,74,0.30);
+      font-size: 0.86rem;
+      font-weight: 900;
+      text-shadow: 0 0 8px rgba(255,231,160,0.18);
+      box-shadow: var(--gold-shadow);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding: 20px 26px 30px;
+    }
+
+    .flip-card {
+      min-height: 335px;
+      perspective: 1100px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 335px;
+      transform-style: preserve-3d;
+      transition: transform 700ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.30);
+      padding: 20px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      color: var(--ink);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.26);
+      backdrop-filter: blur(18px);
+    }
+
+    .face::before {
+      content: "";
+      position: absolute;
+      top: -55px;
+      left: -25px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.43);
+      filter: blur(2px);
+    }
+
+    .face::after {
+      content: "";
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 110px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.58), rgba(255,255,255,0.06));
+      transform: rotate(14deg);
+      opacity: 0.88;
+    }
+
+    .face > * { position: relative; z-index: 1; }
+
+    .card-content {
+      max-height: 238px;
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .card-content::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .card-content::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.16);
+      border-radius: 999px;
+    }
+
+    .card-content::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #fff1bf, #dfb64a, #9b6d0c);
+      border-radius: 999px;
+      box-shadow: 0 0 8px rgba(223,182,74,0.24);
+    }
+
+    .theme-0 .front { background: linear-gradient(145deg, rgba(255,120,120,0.80), rgba(255,220,220,0.56)); }
+    .theme-1 .front { background: linear-gradient(145deg, rgba(255,166,92,0.80), rgba(255,230,196,0.56)); }
+    .theme-2 .front { background: linear-gradient(145deg, rgba(255,220,110,0.80), rgba(255,246,202,0.58)); }
+    .theme-3 .front { background: linear-gradient(145deg, rgba(135,223,120,0.78), rgba(214,255,210,0.56)); }
+    .theme-4 .front { background: linear-gradient(145deg, rgba(97,228,216,0.78), rgba(207,255,251,0.56)); }
+    .theme-5 .front { background: linear-gradient(145deg, rgba(109,181,255,0.80), rgba(213,236,255,0.56)); }
+    .theme-6 .front { background: linear-gradient(145deg, rgba(150,147,255,0.79), rgba(224,224,255,0.56)); }
+    .theme-7 .front { background: linear-gradient(145deg, rgba(204,144,255,0.79), rgba(241,222,255,0.56)); }
+    .theme-8 .front { background: linear-gradient(145deg, rgba(255,145,214,0.79), rgba(255,222,241,0.56)); }
+
+    .back {
+      transform: rotateY(180deg);
+      background:
+        linear-gradient(145deg, rgba(10, 30, 61, 0.96), rgba(30, 95, 168, 0.84)),
+        radial-gradient(circle at top right, rgba(223,182,74,0.25), transparent 54%);
+      color: var(--white);
+    }
+
+    .tag {
+      display: inline-flex;
+      width: fit-content;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.30);
+      color: #4b2f00;
+      border: 1px solid rgba(255,255,255,0.34);
+      font-size: 0.75rem;
+      font-weight: 950;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.42);
+    }
+
+    .back .tag {
+      color: var(--gold-6);
+      background: rgba(223,182,74,0.13);
+      border-color: rgba(223,182,74,0.28);
+      text-shadow: 0 0 8px rgba(255,231,160,0.18);
+    }
+
+    .face h3 {
+      margin: 14px 0 8px;
+      font-size: 1.55rem;
+      letter-spacing: -0.025em;
+    }
+
+    .face p {
+      margin: 0;
+      line-height: 1.55;
+      font-weight: 750;
+      color: rgba(9,17,31,0.84);
+    }
+
+    .back p { color: rgba(255,255,255,0.86); }
+
+    .focus-word {
+      color: #6e4900;
+      font-weight: 950;
+      text-shadow: 0 0 5px rgba(255,231,160,0.16);
+      text-decoration: underline;
+      text-decoration-color: rgba(192,138,22,0.46);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .back .focus-word {
+      color: var(--gold-5);
+      text-decoration-color: rgba(255,231,160,0.35);
+      text-shadow: 0 0 10px rgba(223,182,74,0.14);
+    }
+
+    .mini-note {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(223,182,74,0.20);
+      font-size: 0.92rem;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      color: rgba(70,40,0,0.76);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .back .card-foot { color: rgba(255,235,186,0.78); }
+
+    .partner-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      padding: 20px 26px 30px;
+    }
+
+    .question-panel, .score-panel {
+      border-radius: 26px;
+      border: 1px solid rgba(223,182,74,0.20);
+      background: rgba(7, 17, 31, 0.42);
+      padding: 24px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    .question-count {
+      color: var(--gold-5);
+      font-weight: 950;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      text-shadow: 0 0 8px rgba(240,200,90,0.18);
+    }
+
+    .question-text {
+      margin: 16px 0 18px;
+      font-size: clamp(1.35rem, 3vw, 2.15rem);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #fff3c5;
+      text-shadow: 0 0 10px rgba(240,200,90,0.10);
+    }
+
+    .prompt-box {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: rgba(255,255,255,0.84);
+      line-height: 1.55;
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 239, 190, 0.16), rgba(192, 138, 22, 0.20), rgba(255,255,255,0.08));
+      border: 1px solid rgba(223,182,74,0.36);
+      color: rgba(255,248,228,0.95);
+      line-height: 1.58;
+      animation: riseIn 340ms ease both;
+      box-shadow: var(--gold-shadow);
+    }
+
+    .answer-box strong {
+      color: var(--gold-6);
+      text-shadow: 0 0 8px rgba(255,231,160,0.20);
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .partner-check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(223,182,74,0.09));
+      border: 1px solid rgba(223,182,74,0.20);
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    .partner-check input {
+      width: 22px;
+      height: 22px;
+      accent-color: #d4a62a;
+      margin-top: 2px;
+      cursor: pointer;
+      filter: drop-shadow(0 0 4px rgba(223,182,74,0.26));
+    }
+
+    .partner-check span {
+      color: #ffe8af;
+      line-height: 1.45;
+      font-weight: 800;
+      text-shadow: 0 0 8px rgba(223,182,74,0.08);
+    }
+
+    .score-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .score-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.82);
+      font-weight: 750;
+    }
+
+    .badge {
+      min-width: 88px;
+      text-align: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 950;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.10);
+      color: rgba(255,255,255,0.68);
+    }
+
+    .badge.done {
+      background: linear-gradient(135deg, rgba(255,240,190,0.24), rgba(212,166,42,0.30));
+      color: #fff3c9;
+      border: 1px solid rgba(223,182,74,0.32);
+      box-shadow: var(--gold-shadow);
+      text-shadow: 0 0 8px rgba(255,231,160,0.16);
+    }
+
+    .reflection {
+      padding: 0 26px 30px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      border: 1px solid rgba(223,182,74,0.26);
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255,255,255,0.92);
+      color: #09111f;
+      font: inherit;
+      line-height: 1.5;
+      outline: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+
+    textarea:focus {
+      border-color: rgba(223,182,74,0.84);
+      box-shadow: 0 0 0 4px rgba(223,182,74,0.14);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(7,17,31,0.92);
+      border: 1px solid rgba(223,182,74,0.30);
+      color: var(--gold-6);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.34), var(--gold-shadow);
+      transition: opacity var(--speed), transform var(--speed);
+      z-index: 10;
+      font-weight: 850;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .partner-wrap { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 22px, 1180px); padding-top: 16px; }
+      .hero, .section-head, .question-panel, .score-panel { padding: 20px; }
+      .cards-grid, .partner-wrap, .reflection { padding-left: 18px; padding-right: 18px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; }
+      .pill { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="eyebrow">CMS-1500 Claim Review • CMA • CBCS • Workplace Practice</div>
+      <h1>Clean Claim Lab: Flip, Explain, Verify</h1>
+      <p>
+        Review the CMS-1500 through precise claim thinking: payer order, diagnosis pointers,
+        rendering provider details, charge fields, signatures, and documentation evidence.
+        Flip each card first. Then question a partner before revealing the answer.
+      </p>
+      <div class="hero-actions">
+        <button class="primary" onclick="scrollToSection('flashcards')">Start Flashcards</button>
+        <button class="secondary" onclick="scrollToSection('partner')">Go to Partner Questions</button>
+        <button class="secondary" id="soundBtn" onclick="toggleSound()">Sound: On</button>
+      </div>
+      <div class="progress-card">
+        <div class="progress-top">
+          <span>Review Progress</span>
+          <strong id="progressLabel">0%</strong>
+        </div>
+        <div class="bar"><span id="progressBar"></span></div>
+      </div>
+    </header>
+
+    <section id="flashcards">
+      <div class="section-head">
+        <div>
+          <h2>Part 1: CMS-1500 Flashcards</h2>
+          <p>Click each card. The front gives the term or claim area. The back gives the precise workplace meaning students must be able to explain.</p>
+        </div>
+        <div class="pill" id="cardCounter">0 / 11 flipped</div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <section id="partner">
+      <div class="section-head">
+        <div>
+          <h2>Part 2: Partner Challenge</h2>
+          <p>Student A asks. Student B answers without looking. Then reveal the answer and check whether the partner got the core idea.</p>
+        </div>
+        <div class="pill" id="questionCounter">Question 1 / 5</div>
+      </div>
+
+      <div class="partner-wrap">
+        <div class="question-panel">
+          <div class="question-count" id="questionSkill">Skill: Claim Accuracy</div>
+          <div class="question-text" id="questionText"></div>
+          <div class="prompt-box" id="questionPrompt"></div>
+          <div class="answer-box" id="answerBox"></div>
+
+          <label class="partner-check">
+            <input type="checkbox" id="partnerGotIt" onchange="updatePartnerCheck()" />
+            <span>My partner explained the core answer with enough accuracy for claim submission.</span>
+          </label>
+
+          <div class="section-actions">
+            <button class="primary" onclick="revealAnswer()">Reveal Answer</button>
+            <button class="secondary" onclick="nextQuestion()">Next Question</button>
+            <button class="danger-soft" onclick="resetQuestion()">Reset This Question</button>
+          </div>
+        </div>
+
+        <aside class="score-panel">
+          <div class="question-count">Partner Tracking</div>
+          <h2 style="margin: 12px 0 0; letter-spacing: -0.03em; color: var(--gold-6); text-shadow: 0 0 8px rgba(255,231,160,0.16);">Can they explain it?</h2>
+          <p style="color: rgba(255,255,255,0.74); line-height: 1.55;">
+            This is not a memory game. A correct answer should connect the field, the documentation, and the claim consequence.
+          </p>
+          <div class="score-list" id="scoreList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>Part 3: Exit Reflection</h2>
+          <p>Students write the one CMS-1500 detail they now understand better and one claim mistake they want to avoid.</p>
+        </div>
+        <div class="pill">2-minute close</div>
+      </div>
+      <div class="reflection">
+        <textarea placeholder="Write your reflection here: Today I understand... A mistake I want to avoid is..."></textarea>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Nice work</div>
+
+  <script>
+    const flashcards = [
+      {
+        tag: "Form Purpose",
+        front: "CMS-1500",
+        frontText: "What is this form actually used for?",
+        back: "The CMS-1500 is the standard professional claim form used to bill services from providers such as physicians, medical offices, and outpatient professionals.",
+        note: "Core idea: professional claim; not hospital facility billing."
+      },
+      {
+        tag: "Payer Logic",
+        front: "Primary vs. Secondary",
+        frontText: "Why does payer order matter before the claim is submitted?",
+        back: "The primary payer processes first. The secondary payer usually needs the primary payer result before it can consider the remaining balance.",
+        note: "Watch for COB details, active plans, and EOB information."
+      },
+      {
+        tag: "Diagnosis Link",
+        front: "Diagnosis Pointer",
+        frontText: "Why is the pointer not just a random letter?",
+        back: "A diagnosis pointer connects a procedure line to the diagnosis that supports medical necessity for that service.",
+        note: "The pointer explains why that specific service belongs on the claim."
+      },
+      {
+        tag: "Evidence",
+        front: "Medical Necessity",
+        frontText: "What makes a code defensible?",
+        back: "Medical necessity is supported when the provider note shows a clinical reason for the service, test, procedure, or treatment.",
+        note: "Do not code from fear, guesses, or unsupported symptoms."
+      },
+      {
+        tag: "Provider Data",
+        front: "NPI",
+        frontText: "Why does the provider identifier matter?",
+        back: "The NPI identifies the provider or organization involved in billing or rendering care. Wrong provider data can delay or deny a claim.",
+        note: "Know the difference between billing provider and rendering provider."
+      },
+      {
+        tag: "Service Details",
+        front: "Date of Service",
+        frontText: "Why is the exact service date important?",
+        back: "The date of service must match the documented encounter or procedure date because payer rules, eligibility, and timely filing depend on it.",
+        note: "Do not use today’s date unless today is truly the service date."
+      },
+      {
+        tag: "Charge Line",
+        front: "CPT / HCPCS + Modifiers",
+        frontText: "What must a biller verify before placing the procedure line?",
+        back: "The service code must match what was performed. A modifier is added only when it accurately changes how the payer should interpret the service.",
+        note: "Modifier use must be documented; do not decorate a claim with modifiers."
+      },
+      {
+        tag: "Money Field",
+        front: "Total Charge",
+        frontText: "What does the total charge communicate?",
+        back: "The total charge shows the amount billed for the service line or claim section. It is not automatically the patient responsibility.",
+        note: "Patient responsibility depends on payer processing, copay, deductible, coinsurance, and adjustments."
+      },
+      {
+        tag: "Authorization",
+        front: "Signature / Assignment",
+        frontText: "Why do signature and assignment areas matter?",
+        back: "They indicate authorization, release of information, or payment assignment when required. Missing authorization can create processing problems.",
+        note: "Students should know what the form is asking; not just where the box is."
+      },
+      {
+        tag: "Workers’ Comp",
+        front: "Work-Related Injury",
+        frontText: "If the visit is for a work injury, what changes on the CMS-1500?",
+        back: "The claim should point to Workers’ Compensation as the payer pathway, not the patient’s regular health plan as primary. Item 10a should show the condition is related to employment, and payer or claim identifiers may be needed in Item 11 or 11b.",
+        note: "Think: employment-related condition first; ordinary health insurance is not the first payer when Workers’ Compensation applies."
+      },
+      {
+        tag: "Form Contrast",
+        front: "UB-04",
+        frontText: "When is UB-04 the better claim form instead of CMS-1500?",
+        back: "UB-04 is used for institutional or facility billing, such as hospital, skilled nursing facility, inpatient, or facility-based services. CMS-1500 is for professional provider billing. The biller must know whether the claim is professional or institutional before choosing the form.",
+        note: "Core contrast: CMS-1500 = professional claim; UB-04 = institutional/facility claim."
+      }
+    ];
+
+    const questions = [
+      {
+        skill: "Skill: Form Purpose",
+        question: "A biller prepares a CMS-1500 for a hospital inpatient facility charge. What is the problem with that claim decision?",
+        prompt: "Ask the biller to explain which type of claim belongs on the CMS-1500 and why using the wrong claim format creates a payer problem.",
+        answer: "The CMS-1500 is used for professional claims, such as provider or outpatient professional services. A hospital inpatient facility charge generally belongs on an institutional claim format. Using the wrong form can cause rejection, delay, or inaccurate claim processing."
+      },
+      {
+        skill: "Skill: Documentation Evidence",
+        question: "A biller reviews an outpatient note that lists chest pain, cough, abnormal breath sounds, and an order for a chest X-ray to evaluate possible pneumonia. Which diagnosis should drive the claim?",
+        prompt: "Ask the biller to separate confirmed findings from diagnostic suspicion before choosing what can be reported.",
+        answer: "The claim should be driven by the documented signs, symptoms, or confirmed findings, not by possible pneumonia unless the provider confirms it. The biller must avoid turning diagnostic suspicion into a confirmed diagnosis."
+      },
+      {
+        skill: "Skill: Diagnosis Pointer",
+        question: "Why is a diagnosis pointer important when a claim has more than one diagnosis?",
+        prompt: "Ask the biller to explain the connection between the procedure line and medical necessity.",
+        answer: "The diagnosis pointer tells the payer which diagnosis supports a specific service line. It connects the CPT or HCPCS service to the clinical reason documented in the note."
+      },
+      {
+        skill: "Skill: Payer Order",
+        question: "A patient has two active plans. Why should the claim not be sent randomly to either payer first?",
+        prompt: "Ask the biller to explain primary payer, secondary payer, and what the second payer usually needs.",
+        answer: "The primary payer must process first. The secondary payer may need the first payer’s result, often shown through EOB information, before considering remaining charges. Random payer order can delay payment or cause rejection."
+      },
+      {
+        skill: "Skill: Charge Interpretation",
+        question: "A biller sees the total charge on the claim and says, “That is what the patient must pay.” What is wrong with that statement?",
+        prompt: "Ask the biller to distinguish the billed charge from the final patient responsibility after payer processing.",
+        answer: "The total charge is the amount billed. Patient responsibility is determined after payer processing, plan rules, copay, deductible, coinsurance, contractual adjustments, and secondary insurance if applicable."
+      },
+      {
+        skill: "Skill: Workers’ Compensation",
+        question: "A patient is treated for a wrist injury that happened while lifting boxes at work. The biller starts entering the patient’s regular commercial insurance as the primary payer. What should be questioned before submission?",
+        prompt: "Ask the biller where the work-related accident belongs on the CMS-1500 and what payer path may replace the ordinary health-plan path.",
+        answer: "The biller should question whether this is a Workers’ Compensation claim. Item 10a should indicate the condition is related to employment. The ordinary health plan should not automatically be treated as primary when Workers’ Compensation applies. Depending on payer requirements, the claim may also need Workers’ Compensation payer details, the policy or FECA number in Item 11, and the property/casualty claim number in Item 11b if known."
+      }
+    ];
+
+    let flippedCards = new Set();
+    let currentQuestion = 0;
+    let revealed = Array(questions.length).fill(false);
+    let partnerChecks = Array(questions.length).fill(false);
+    let soundOn = true;
+
+    function beep(type = "click") {
+      if (!soundOn) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioContext();
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.type = "sine";
+      oscillator.frequency.value = type === "success" ? 740 : type === "reveal" ? 560 : 420;
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.16);
+      oscillator.start(ctx.currentTime);
+      oscillator.stop(ctx.currentTime + 0.18);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1200);
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = flashcards.map((card, index) => `
+        <div class="flip-card theme-${index % 9}" onclick="flipCard(${index})" id="card-${index}">
+          <div class="flip-inner">
+            <div class="face front">
+              <div class="card-content">
+                <span class="tag">${card.tag}</span>
+                <h3><span class="focus-word">${card.front}</span></h3>
+                <p>${card.frontText}</p>
+              </div>
+              <div class="card-foot">
+                <span>Click to flip</span>
+                <span>${index + 1} / ${flashcards.length}</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="card-content">
+                <span class="tag">Need-to-know</span>
+                <h3>${card.front}</h3>
+                <p>${card.back}</p>
+                <div class="mini-note"><span class="focus-word">Precision:</span> ${card.note}</div>
+              </div>
+              <div class="card-foot">
+                <span>Click again to review front</span>
+                <span>CMS-1500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function flipCard(index) {
+      const card = document.getElementById(`card-${index}`);
+      card.classList.toggle("flipped");
+      if (!flippedCards.has(index)) {
+        flippedCards.add(index);
+        showToast("Flashcard reviewed");
+      }
+      beep("click");
+      updateProgress();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("questionCounter").textContent = `Question ${currentQuestion + 1} / ${questions.length}`;
+      document.getElementById("questionSkill").textContent = q.skill;
+      document.getElementById("questionText").textContent = q.question;
+      document.getElementById("questionPrompt").textContent = q.prompt;
+      const answerBox = document.getElementById("answerBox");
+      answerBox.innerHTML = `<strong>Answer:</strong> ${q.answer}`;
+      answerBox.style.display = revealed[currentQuestion] ? "block" : "none";
+      document.getElementById("partnerGotIt").checked = partnerChecks[currentQuestion];
+      renderScoreList();
+      updateProgress();
+    }
+
+    function revealAnswer() {
+      revealed[currentQuestion] = true;
+      document.getElementById("answerBox").style.display = "block";
+      beep("reveal");
+      showToast("Answer revealed");
+      updateProgress();
+      renderScoreList();
+    }
+
+    function nextQuestion() {
+      currentQuestion = (currentQuestion + 1) % questions.length;
+      beep("click");
+      renderQuestion();
+    }
+
+    function resetQuestion() {
+      revealed[currentQuestion] = false;
+      partnerChecks[currentQuestion] = false;
+      beep("click");
+      renderQuestion();
+    }
+
+    function updatePartnerCheck() {
+      partnerChecks[currentQuestion] = document.getElementById("partnerGotIt").checked;
+      if (partnerChecks[currentQuestion]) {
+        beep("success");
+        showToast("Partner skill checked");
+      } else {
+        beep("click");
+      }
+      renderScoreList();
+      updateProgress();
+    }
+
+    function renderScoreList() {
+      const scoreList = document.getElementById("scoreList");
+      scoreList.innerHTML = questions.map((q, index) => `
+        <div class="score-item">
+          <span>Q${index + 1}: ${q.skill.replace("Skill: ", "")}</span>
+          <span class="badge ${partnerChecks[index] ? "done" : ""}">${partnerChecks[index] ? "Checked" : "Pending"}</span>
+        </div>
+      `).join("");
+    }
+
+    function updateProgress() {
+      const totalTasks = flashcards.length + questions.length + questions.length;
+      const completed = flippedCards.size + revealed.filter(Boolean).length + partnerChecks.filter(Boolean).length;
+      const percent = Math.round((completed / totalTasks) * 100);
+      document.getElementById("progressBar").style.width = `${percent}%`;
+      document.getElementById("progressLabel").textContent = `${percent}%`;
+      document.getElementById("cardCounter").textContent = `${flippedCards.size} / ${flashcards.length} flipped`;
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("soundBtn").textContent = `Sound: ${soundOn ? "On" : "Off"}`;
+      if (soundOn) beep("success");
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" });
+      beep("click");
+    }
+
+    renderCards();
+    renderQuestion();
+    updateProgress();
+  </script>
+</body>
+</html>
